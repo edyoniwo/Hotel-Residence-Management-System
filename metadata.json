@@ -1,0 +1,6 @@
+{
+  "name": "VanguardStay",
+  "description": "All-in-one offline-first Hotel and Residence Management System engineered by Edward Tsemi Oniwo, featuring 2FA security, global payment adapters, and an AI multi-language translator.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

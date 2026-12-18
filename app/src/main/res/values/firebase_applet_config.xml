@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<resources>
+    <string name="firestore_database_id" translatable="false">ai-studio-android-vanguard-bb96879c-fe0c-416a-a390-6fd8b4e1dddc</string>
+    <string name="recaptcha_site_key" translatable="false">6LcCZUouAAAAAB3BzTqFRW_Bo7XPqvCPDTqO08lq</string>
+</resources>

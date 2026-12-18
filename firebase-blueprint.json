@@ -1,0 +1,124 @@
+{
+  "entities": {
+    "SecurityConfig": {
+      "title": "SecurityConfig",
+      "description": "Two-step TOTP configuration, recovery code hashes, and operator preferences.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string", "description": "Owner Firebase Auth UID" },
+        "twoFactorEnabled": { "type": "boolean", "description": "Whether TOTP 2FA gate is active" },
+        "encryptedSecret": { "type": "string", "description": "AES-256-GCM encrypted TOTP Base32 seed" },
+        "backupCodeHashes": { "type": "array", "description": "SHA-256 hashes of up to 8 one-time recovery codes" },
+        "founderName": { "type": "string", "description": "System founder attribution" },
+        "preferredLanguage": { "type": "string", "enum": ["en", "fr", "es", "ar", "ja", "sw"] },
+        "createdAt": { "type": "string", "format": "date-time", "description": "Server timestamp" },
+        "updatedAt": { "type": "string", "format": "date-time", "description": "Server timestamp" }
+      },
+      "required": ["userId", "twoFactorEnabled", "encryptedSecret", "backupCodeHashes", "founderName", "preferredLanguage", "createdAt", "updatedAt"]
+    },
+    "PropertyUnit": {
+      "title": "PropertyUnit",
+      "description": "Hotel room or long-term serviced residence unit with IoT lock & AI yield pricing.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "category": { "type": "string", "enum": ["STANDARD_ROOM", "SUITE", "STUDIO_APT", "PENTHOUSE"] },
+        "stayMode": { "type": "string", "enum": ["HOTEL", "RESIDENCE"] },
+        "housekeepingStatus": { "type": "string", "enum": ["CLEAN", "INSPECTED", "DIRTY", "OUT_OF_ORDER"] },
+        "occupancyStatus": { "type": "string", "enum": ["VACANT", "OCCUPIED", "RESERVED"] },
+        "baseRate": { "type": "number" },
+        "dynamicAiRate": { "type": "number" },
+        "currency": { "type": "string" },
+        "smartLockId": { "type": "string" },
+        "hvacTempCelsius": { "type": "integer" },
+        "guestName": { "type": "string" },
+        "guestEmail": { "type": "string" },
+        "digitalKeyToken": { "type": "string" },
+        "stayType": { "type": "string", "enum": ["SHORT_TERM", "LONG_LEASE"] },
+        "version": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "unitNumber", "category", "stayMode", "housekeepingStatus", "occupancyStatus", "baseRate", "dynamicAiRate", "currency", "smartLockId", "hvacTempCelsius", "version", "createdAt", "updatedAt"]
+    },
+    "BookingRecord": {
+      "title": "BookingRecord",
+      "description": "Short-term hotel reservation or long-term residential lease with BLE digital key.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "unitId": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "guestName": { "type": "string" },
+        "guestEmail": { "type": "string" },
+        "stayType": { "type": "string", "enum": ["SHORT_TERM", "LONG_LEASE"] },
+        "status": { "type": "string", "enum": ["CONFIRMED", "CHECKED_IN", "CHECKED_OUT", "CONFLICT"] },
+        "totalAmount": { "type": "number" },
+        "currency": { "type": "string" },
+        "digitalKeyToken": { "type": "string" },
+        "checkInIso": { "type": "string" },
+        "checkOutIso": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "unitId", "unitNumber", "guestName", "guestEmail", "stayType", "status", "totalAmount", "currency", "digitalKeyToken", "checkInIso", "checkOutIso", "createdAt", "updatedAt"]
+    },
+    "PaymentTransaction": {
+      "title": "PaymentTransaction",
+      "description": "Global payment adapter transaction record across Stripe, Paystack, M-Pesa, Razorpay, Adyen, or Offline POS.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "bookingId": { "type": "string" },
+        "unitNumber": { "type": "string" },
+        "providerId": { "type": "string", "enum": ["STRIPE", "PAYSTACK", "MPESA_DARAJA", "RAZORPAY", "ADYEN", "CASH_POS_OFFLINE"] },
+        "externalReference": { "type": "string" },
+        "amount": { "type": "number" },
+        "currency": { "type": "string" },
+        "status": { "type": "string", "enum": ["PENDING", "SETTLED", "OFFLINE_QUEUED", "REFUNDED"] },
+        "instructions": { "type": "string" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "bookingId", "unitNumber", "providerId", "externalReference", "amount", "currency", "status", "instructions", "createdAt", "updatedAt"]
+    },
+    "TranslationLog": {
+      "title": "TranslationLog",
+      "description": "Guest and concierge multi-language translation entry.",
+      "type": "object",
+      "properties": {
+        "userId": { "type": "string" },
+        "sourceText": { "type": "string" },
+        "targetLang": { "type": "string" },
+        "translatedText": { "type": "string" },
+        "mode": { "type": "string", "enum": ["OFFLINE_DICTIONARY", "GEMINI_AI", "CACHE"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["userId", "sourceText", "targetLang", "translatedText", "mode", "createdAt", "updatedAt"]
+    }
+  },
+  "firestore": {
+    "/users/{userId}/securityConfig/{configId}": {
+      "schema": { "$ref": "#/entities/SecurityConfig" },
+      "description": "Operator 2FA TOTP configuration and preferences."
+    },
+    "/users/{userId}/units/{unitId}": {
+      "schema": { "$ref": "#/entities/PropertyUnit" },
+      "description": "Hotel rooms and residential apartments owned by the operator."
+    },
+    "/users/{userId}/bookings/{bookingId}": {
+      "schema": { "$ref": "#/entities/BookingRecord" },
+      "description": "Bookings and residential leases."
+    },
+    "/users/{userId}/transactions/{txId}": {
+      "schema": { "$ref": "#/entities/PaymentTransaction" },
+      "description": "Multi-gateway payment records."
+    },
+    "/users/{userId}/translations/{translationId}": {
+      "schema": { "$ref": "#/entities/TranslationLog" },
+      "description": "Multi-language concierge translation history."
+    }
+  }
+}
