@@ -1,7 +1,7 @@
 # VanguardStay OS
 
 **Universal All-in-One Hotel & Residence Management System**  
-**Founder & Lead Engineer:** **EDWARD TSEMI ONIWO**  
+**Founder & Lead Engineer:** **EDWARD TSEMI YONIWO**  
 **Version:** `2.0.0-Enterprise` · **Platform:** Android (Kotlin & Jetpack Compose, Adaptive Phones / Tablets / Foldables / Chromebooks)
 
 ---
