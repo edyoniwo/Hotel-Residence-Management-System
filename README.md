@@ -101,4 +101,4 @@ Pluggable `PaymentGatewayAdapter` architecture with encrypted per-provider crede
 
 ## Attribution
 
-Designed, architected, and engineered by **EDWARD TSEMI ONIWO**.
+Designed, architected, and engineered by **EDWARD TSEMI YONIWO**.
