@@ -1,4 +1,4 @@
-# VanguardStay OS
+# YONIWO RESIDENCE SYSTEM #
 
 **Universal All-in-One Hotel & Residence Management System**  
 **Founder & Lead Engineer:** **EDWARD TSEMI YONIWO**  
@@ -8,7 +8,7 @@
 
 ## Overview
 
-**VanguardStay** is an offline-first, adaptive Android hospitality and serviced-residence operations platform built to manage short-term hotel stays and long-term residential leases from a unified command center. It pairs hardware-backed authentication and two-step verification with local SQLite resilience, real-time Cloud Firestore multi-device synchronization, pluggable global payment adapters, and Gemini-powered multilingual guest concierge tools.
+**YONIWO RESIDENCE SYSTEM** is an offline-first, adaptive Android hospitality and serviced-residence operations platform built to manage short-term hotel stays and long-term residential leases from a unified command center. It pairs hardware-backed authentication and two-step verification with local SQLite resilience, real-time Cloud Firestore multi-device synchronization, pluggable global payment adapters, and Gemini-powered multilingual guest concierge tools.
 
 ---
 
